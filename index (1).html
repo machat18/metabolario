@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Metabolario · Calculadoras de bioquímica en español</title>
+<meta name="claude:search" content="Metabolario es una web gratuita en español con calculadoras de laboratorio de bioquímica: tampones con Henderson-Hasselbalch y curva de titulación, diluciones C1V1, preparación de disoluciones por masa y curva de calibrado con regresión lineal. Incluye un simulador de cinética enzimática de Michaelis-Menten con inhibición competitiva, no competitiva e incompetitiva y gráfico de Lineweaver-Burk. Pensada para estudiantes de Química, Bioquímica, Biología y Farmacia. Estilo sobrio en negro mate y amarillo mate.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121211">
+<meta name="description" content="Calculadoras gratuitas de bioquímica en español: tampones, diluciones, disoluciones y curvas de calibrado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121211;--panel:#1A1A18;--ink:#E9E6DA;--mute:#9C998C;--line:#34332F;--acc:#D4B13A;--acc2:#8F7F3C;--accink:#14130F;--ok:#9DBE6B;--warn:#E0865F;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header{padding:22px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.logo{font:800 26px/1 "Bricolage Grotesque",Georgia,serif;letter-spacing:-.02em}
+.logo i{font-style:normal;color:var(--acc)}
+nav a{color:var(--mute);text-decoration:none;margin-left:16px;font-size:14px;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus-visible{color:var(--ink);border-bottom-color:var(--acc);outline:none}
+h1{font:800 clamp(30px,6vw,52px)/1.05 "Bricolage Grotesque",Georgia,serif;letter-spacing:-.025em;margin:34px 0 14px;max-width:16em}
+.lead{color:var(--mute);max-width:36em;margin:0 0 30px;font-size:18px}
+section.tool{border-left:5px solid var(--acc);background:var(--panel);padding:22px 22px 24px;margin:0 0 28px;border-radius:0 10px 10px 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+section.tool.minor{border-left-color:var(--acc2)}
+h2{font:800 24px/1.2 "Bricolage Grotesque",Georgia,serif;margin:0 0 4px;letter-spacing:-.01em}
+.sub{margin:0 0 18px;color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:9px 11px;background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:42px}
+textarea{min-height:120px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.row{display:flex;gap:8px}
+.row>*:first-child{flex:1}
+.row select{width:92px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+button.chip{background:transparent;border:1px solid var(--line);border-radius:99px;padding:5px 13px;cursor:pointer;font-size:14px}
+button.chip:hover{border-color:var(--acc);color:var(--acc)}
+button.go{background:var(--acc);color:var(--accink);border:0;border-radius:6px;padding:10px 18px;font-weight:600;cursor:pointer;margin-top:14px}
+.out{margin-top:18px;padding:14px 16px;border:1px dashed var(--line);border-radius:6px;min-height:52px}
+.out b{font-weight:600}
+.big{font:800 28px/1.2 "Bricolage Grotesque",Georgia,serif;color:var(--acc)}
+.msg-ok{color:var(--ok)} .msg-warn{color:var(--warn)}
+svg{width:100%;height:auto;display:block;margin-top:14px;overflow:visible}
+svg .ax{stroke:var(--line);stroke-width:1}
+svg .cv{fill:none;stroke:var(--acc);stroke-width:3}
+svg .pt{fill:var(--ink);stroke:var(--acc);stroke-width:3}
+svg text{fill:var(--mute);font:12px "IBM Plex Sans",sans-serif}
+svg .zone{fill:var(--acc);opacity:.08}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;color:var(--mute);font-size:14px}
+nav a[aria-current=page]{color:var(--acc);border-bottom-color:var(--acc)}
+button.chip[aria-pressed=true]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+input[type=range]{padding:0;min-height:30px;accent-color:var(--acc)}
+input:disabled{opacity:.4}
+.ctl{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:6 5}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">Metabolario<i>.</i></div>
+  <nav aria-label="Secciones"><a href="#calculadoras">Calculadoras</a><a href="#enzimas">Enzimas</a></nav>
+</header>
+
+<main class="view" id="v-calculadoras">
+<h1>Las cuentas del laboratorio, hechas y explicadas.</h1>
+<p class="lead">Calculadoras de bioquímica en español, gratuitas y sin registro. Cada resultado muestra qué se ha calculado, para que además de obtener el número entiendas de dónde sale.</p>
+
+<section class="tool" id="tampon">
+  <h2>Tampón: Henderson-Hasselbalch</h2>
+  <p class="sub">pH = pKa + log([A⁻]/[HA]). Calcula en qué proporción mezclar base y ácido conjugados y mira dónde cae tu pH en la curva.</p>
+  <div class="chips" id="presets" aria-label="Valores de pKa habituales a 25 °C"></div>
+  <div class="grid">
+    <div><label for="pka">pKa</label><input id="pka" type="number" step="0.01" value="7.20"></div>
+    <div><label for="ph">pH deseado</label><input id="ph" type="number" step="0.01" value="7.40"></div>
+    <div><label for="ct">Concentración total (mM)</label><input id="ct" type="number" step="any" min="0" value="50"></div>
+  </div>
+  <div class="out" id="tout" aria-live="polite"></div>
+  <svg id="curve" viewBox="0 0 560 230" role="img" aria-label="Curva de fracción de base conjugada frente al pH"></svg>
+</section>
+
+<section class="tool minor" id="dilucion">
+  <h2>Dilución: C₁V₁ = C₂V₂</h2>
+  <p class="sub">Rellena tres casillas y deja vacía la que quieres calcular. Usa las mismas unidades para las dos concentraciones y para los dos volúmenes.</p>
+  <div class="grid">
+    <div><label for="c1">C₁ (stock)</label><input id="c1" type="number" step="any" value="1000"></div>
+    <div><label for="v1">V₁ (a tomar)</label><input id="v1" type="number" step="any" placeholder="calcular"></div>
+    <div><label for="c2">C₂ (final)</label><input id="c2" type="number" step="any" value="50"></div>
+    <div><label for="v2">V₂ (final)</label><input id="v2" type="number" step="any" value="10"></div>
+  </div>
+  <button class="go" id="dgo">Calcular dilución</button>
+  <div class="out" id="dout" aria-live="polite"></div>
+</section>
+
+<section class="tool minor" id="disolucion">
+  <h2>Preparar una disolución por masa</h2>
+  <p class="sub">masa = concentración × volumen × masa molar. Te dice cuántos gramos pesar.</p>
+  <div class="grid">
+    <div><label for="pm">Masa molar (g/mol)</label><input id="pm" type="number" step="any" value="58.44"></div>
+    <div><label for="mc">Concentración</label><div class="row"><input id="mc" type="number" step="any" value="150"><select id="mcu" aria-label="Unidad de concentración"><option value="1">M</option><option value="0.001" selected>mM</option><option value="0.000001">µM</option></select></div></div>
+    <div><label for="mv">Volumen</label><div class="row"><input id="mv" type="number" step="any" value="500"><select id="mvu" aria-label="Unidad de volumen"><option value="1">L</option><option value="0.001" selected>mL</option></select></div></div>
+  </div>
+  <button class="go" id="mgo">Calcular masa</button>
+  <div class="out" id="mout" aria-live="polite"></div>
+</section>
+
+<section class="tool" id="calibrado">
+  <h2>Curva de calibrado</h2>
+  <p class="sub">Una pareja por línea: concentración y absorbancia, separadas por espacio o punto y coma. Admite decimales con punto o con coma. Ajusta una recta A = m·c + b y calcula la concentración de tu muestra.</p>
+  <label for="cal">Patrones (concentración  absorbancia)</label>
+  <textarea id="cal" spellcheck="false">0 0.002
+10 0.105
+20 0.208
+40 0.409
+80 0.812</textarea>
+  <div class="grid" style="margin-top:14px"><div><label for="au">Absorbancia de la muestra</label><input id="au" type="number" step="any" value="0.350"></div></div>
+  <button class="go" id="cgo">Ajustar y calcular</button>
+  <div class="out" id="cout" aria-live="polite"></div>
+</section>
+
+</main>
+
+<main class="view" id="v-enzimas" hidden>
+<h1>Cinética enzimática, para verla moverse.</h1>
+<p class='lead'>Mueve los controles y mira cómo cambian la curva de Michaelis-Menten, el gráfico de dobles inversos y los parámetros aparentes de cada tipo de inhibición.</p>
+<section class='tool'>
+  <h2>Simulador de Michaelis-Menten</h2>
+  <p class='sub'>v = Vmáx · [S] / (Km + [S]). Con inhibidor, Vmáx y Km se convierten en valores aparentes.</p>
+  <div class='chips' id='itype' aria-label='Tipo de inhibición'></div>
+  <div class='grid'>
+    <div><label for='s_vm'>Vmáx: <b id='o_vm'></b></label><input id='s_vm' type='range' min='1' max='100' step='1' value='50'></div>
+    <div><label for='s_km'>Km (mM): <b id='o_km'></b></label><input id='s_km' type='range' min='0.1' max='20' step='0.1' value='2'></div>
+    <div><label for='s_i'>[I] inhibidor (µM): <b id='o_i'></b></label><input id='s_i' type='range' min='0' max='20' step='0.1' value='4'></div>
+    <div><label for='s_ki'>Ki (µM): <b id='o_ki'></b></label><input id='s_ki' type='range' min='0.1' max='10' step='0.1' value='2'></div>
+  </div>
+  <div class='chips' id='gtype' style='margin-top:18px' aria-label='Tipo de gráfico'></div>
+  <svg id='mm' viewBox='0 0 560 300' role='img' aria-label='Gráfico del simulador de cinética enzimática'></svg>
+  <div class='out' id='mmout' aria-live='polite'></div>
+</section>
+<section class='tool minor'>
+  <h2>Cómo distinguir los tres tipos</h2>
+  <p class='sub'>Lo que pregunta casi todo examen: qué cambia y cómo se ve en Lineweaver-Burk.</p>
+  <div style='overflow-x:auto'><table>
+    <tr><th>Tipo</th><th>Vmáx</th><th>Km</th><th>En Lineweaver-Burk</th></tr>
+    <tr><td>Competitiva</td><td>No cambia</td><td>Aumenta</td><td>Rectas que se cortan en el eje y</td></tr>
+    <tr><td>No competitiva</td><td>Disminuye</td><td>No cambia</td><td>Rectas que se cortan en el eje x</td></tr>
+    <tr><td>Incompetitiva</td><td>Disminuye</td><td>Disminuye</td><td>Rectas paralelas</td></tr>
+  </table></div>
+</section>
+</main>
+
+<footer>
+  <p>Metabolario es un proyecto independiente con fines educativos. Los valores de pKa son orientativos a 25 °C y cambian con la temperatura y la fuerza iónica. Comprueba siempre los resultados antes de usarlos en el laboratorio.</p>
+  <p>¿Falta una herramienta que necesites? Es la que construiremos a continuación.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function fmt(n,d){if(!isFinite(n))return "—";d=d||4;var a=Math.abs(n);if(a!==0&&(a<0.001||a>=1e7))return n.toExponential(d-1).replace(".",",");return Number(n.toPrecision(d)).toLocaleString("es-ES",{maximumFractionDigits:8})}
+function num(id){var v=$(id).value.trim().replace(",",".");return v===""?NaN:parseFloat(v)}
+
+/* ---- Tampón ---- */
+var presets=[["Acetato",4.76],["Fosfato (pKa₂)",7.20],["HEPES",7.48],["Tris",8.07],["Bicarbonato",6.35],["Citrato (pKa₂)",4.76],["Glicina (pKa₂)",9.60]];
+presets.forEach(function(p){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=p[0]+" · "+String(p[1]).replace(".",",");b.onclick=function(){$("pka").value=p[1];$("ph").value=p[1];tampon()};$("presets").appendChild(b)});
+function tampon(){
+  var pka=num("pka"),ph=num("ph"),ct=num("ct"),o=$("tout");
+  if(isNaN(pka)||isNaN(ph)||isNaN(ct)||ct<0){o.innerHTML='<span class="msg-warn">Introduce pKa, pH y una concentración total válidos.</span>';drawCurve(7,7,false);return}
+  var r=Math.pow(10,ph-pka),f=r/(1+r),A=ct*f,HA=ct-A,inr=Math.abs(ph-pka)<=1;
+  o.innerHTML='<div class="big">[A⁻]/[HA] = '+fmt(r)+'</div>'
+   +'<p>Con pH '+fmt(ph,3)+' y pKa '+fmt(pka,3)+': <b>'+fmt(f*100,4)+' %</b> en forma base (A⁻) y <b>'+fmt((1-f)*100,4)+' %</b> en forma ácida (HA).</p>'
+   +'<p>Para '+fmt(ct)+' mM totales: <b>'+fmt(A)+' mM</b> de A⁻ y <b>'+fmt(HA)+' mM</b> de HA.</p>'
+   +(inr?'<p class="msg-ok">Estás dentro de pKa ± 1: el tampón amortigua bien a este pH.</p>':'<p class="msg-warn">Estás fuera de pKa ± 1: este tampón amortigua poco a este pH. Prueba con uno cuyo pKa esté más cerca.</p>');
+  drawCurve(pka,ph,true);
+}
+function drawCurve(pka,ph,show){
+  var W=560,H=230,L=46,R=14,T=14,B=40,x0=pka-3,x1=pka+3,pw=W-L-R,ph_=H-T-B;
+  function X(v){return L+(v-x0)/(x1-x0)*pw}
+  function Y(f){return T+(1-f)*ph_}
+  var d="",i,v;
+  for(i=0;i<=60;i++){v=x0+(x1-x0)*i/60;d+=(i?"L":"M")+X(v).toFixed(1)+" "+Y(1/(1+Math.pow(10,pka-v))).toFixed(1)}
+  var s='<rect class="zone" x="'+X(pka-1)+'" y="'+T+'" width="'+(X(pka+1)-X(pka-1))+'" height="'+ph_+'"/>';
+  s+='<line class="ax" x1="'+L+'" y1="'+(T+ph_)+'" x2="'+(W-R)+'" y2="'+(T+ph_)+'"/><line class="ax" x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(T+ph_)+'"/>';
+  [0,0.5,1].forEach(function(f){s+='<line class="ax" x1="'+L+'" y1="'+Y(f)+'" x2="'+(W-R)+'" y2="'+Y(f)+'" stroke-dasharray="3 4"/><text x="'+(L-8)+'" y="'+(Y(f)+4)+'" text-anchor="end">'+(f*100)+'%</text>'});
+  for(i=-3;i<=3;i++){var tv=pka+i;s+='<text x="'+X(tv)+'" y="'+(T+ph_+18)+'" text-anchor="middle">'+fmt(tv,3)+'</text>'}
+  s+='<text x="'+(L+pw/2)+'" y="'+(H-4)+'" text-anchor="middle">pH (zona sombreada: pKa ± 1)</text>';
+  s+='<path class="cv" d="'+d+'"/>';
+  if(show){var pv=Math.max(x0,Math.min(x1,ph));s+='<circle class="pt" cx="'+X(pv)+'" cy="'+Y(1/(1+Math.pow(10,pka-pv)))+'" r="6"/>'}
+  $("curve").innerHTML=s;
+}
+["pka","ph","ct"].forEach(function(id){$(id).addEventListener("input",tampon)});
+
+/* ---- Dilución ---- */
+function dilucion(){
+  var ids=["c1","v1","c2","v2"],vals=ids.map(num),empty=[],o=$("dout");
+  vals.forEach(function(v,i){if(isNaN(v))empty.push(i)});
+  if(empty.length!==1){o.innerHTML='<span class="msg-warn">Deja exactamente una casilla vacía (la que quieres calcular) y rellena las otras tres.</span>';return}
+  if(vals.some(function(v,i){return i!==empty[0]&&v<=0})){o.innerHTML='<span class="msg-warn">Los valores deben ser mayores que cero.</span>';return}
+  var c1=vals[0],v1=vals[1],c2=vals[2],v2=vals[3],res,name,extra="";
+  if(empty[0]===0){c1=c2*v2/v1;res=c1;name="C₁"}
+  else if(empty[0]===1){v1=c2*v2/c1;res=v1;name="V₁"}
+  else if(empty[0]===2){c2=c1*v1/v2;res=c2;name="C₂"}
+  else{v2=c1*v1/c2;res=v2;name="V₂"}
+  if(c2>c1)extra='<p class="msg-warn">Ojo: C₂ es mayor que C₁. Eso es una concentración, no una dilución.</p>';
+  else if(v1>v2)extra='<p class="msg-warn">Ojo: V₁ es mayor que V₂, no cabe en el volumen final.</p>';
+  else extra='<p>Toma <b>'+fmt(v1)+'</b> de stock y completa hasta <b>'+fmt(v2)+'</b> con disolvente (añade <b>'+fmt(v2-v1)+'</b>). Factor de dilución: <b>'+fmt(c1/c2)+'×</b>.</p>';
+  o.innerHTML='<div class="big">'+name+' = '+fmt(res)+'</div>'+extra;
+}
+$("dgo").onclick=dilucion;dilucion();
+
+/* ---- Disolución por masa ---- */
+function masa(){
+  var pm=num("pm"),c=num("mc"),v=num("mv"),o=$("mout");
+  if(isNaN(pm)||isNaN(c)||isNaN(v)||pm<=0||c<=0||v<=0){o.innerHTML='<span class="msg-warn">Introduce valores positivos en los tres campos.</span>';return}
+  var mol=c*parseFloat($("mcu").value)*v*parseFloat($("mvu").value),g=mol*pm;
+  var txt=g>=1?fmt(g)+' g':fmt(g*1000)+' mg';
+  o.innerHTML='<div class="big">Pesa '+txt+'</div><p>'+fmt(mol*1000)+' mmol × '+fmt(pm)+' g/mol. Disuelve y enrasa al volumen final indicado. Si tu reactivo es un hidrato, usa la masa molar con el agua incluida.</p>';
+}
+$("mgo").onclick=masa;masa();
+
+/* ---- Calibrado ---- */
+function calibrado(){
+  var o=$("cout"),pts=[];
+  $("cal").value.split(/\n/).forEach(function(l){
+    l=l.trim();if(!l)return;
+    var p=l.split(/[\s;]+/).map(function(x){return parseFloat(x.replace(",","."))});
+    if(p.length>=2&&isFinite(p[0])&&isFinite(p[1]))pts.push([p[0],p[1]]);
+  });
+  if(pts.length<3){o.innerHTML='<span class="msg-warn">Necesitas al menos 3 patrones válidos (una pareja por línea).</span>';return}
+  var n=pts.length,sx=0,sy=0;pts.forEach(function(p){sx+=p[0];sy+=p[1]});
+  var mx=sx/n,my=sy/n,sxx=0,sxy=0,syy=0;
+  pts.forEach(function(p){sxx+=(p[0]-mx)*(p[0]-mx);sxy+=(p[0]-mx)*(p[1]-my);syy+=(p[1]-my)*(p[1]-my)});
+  if(sxx===0){o.innerHTML='<span class="msg-warn">Todos los patrones tienen la misma concentración.</span>';return}
+  var m=sxy/sxx,b=my-m*mx,r2=syy===0?1:(sxy*sxy)/(sxx*syy);
+  var h='<div class="big">A = '+fmt(m)+' · c '+(b<0?'− ':'+ ')+fmt(Math.abs(b))+'</div><p>R² = <b>'+fmt(r2,5)+'</b> con '+n+' patrones. '
+   +(r2>=0.995?'<span class="msg-ok">Ajuste lineal muy bueno.</span>':'<span class="msg-warn">R² bajo: revisa pipeteos o quita patrones saturados (A &gt; 1,0 suele salirse de la zona lineal).</span>')+'</p>';
+  var a=num("au");
+  if(isFinite(a)&&m!==0){
+    var c=(a-b)/m,cmin=Math.min.apply(null,pts.map(function(p){return p[0]})),cmax=Math.max.apply(null,pts.map(function(p){return p[0]}));
+    h+='<p>Muestra con A = '+fmt(a)+': concentración = <b>'+fmt(c)+'</b> (en las unidades de tus patrones). '
+      +((c<cmin||c>cmax)?'<span class="msg-warn">Queda fuera del rango de los patrones ('+fmt(cmin)+'–'+fmt(cmax)+'): es una extrapolación, diluye la muestra o añade patrones.</span>':'<span class="msg-ok">Está dentro del rango de los patrones.</span>')+'</p>';
+  }
+  o.innerHTML=h;
+}
+$("cgo").onclick=calibrado;calibrado();
+tampon();
+
+/* ---- Enzimas ---- */
+var mm={mode:'comp',g:'mm'};
+function mkChips(el,list,key){list.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=p[1];b.dataset.k=p[0];b.onclick=function(){mm[key]=p[0];mmDraw()};$(el).appendChild(b)})}
+mkChips('itype',[['none','Sin inhibidor'],['comp','Competitiva'],['non','No competitiva'],['unc','Incompetitiva']],'mode');
+mkChips('gtype',[['mm','Michaelis-Menten'],['lb','Lineweaver-Burk']],'g');
+var notes={none:'Sin inhibidor: la enzima alcanza Vmáx y la mitad de Vmáx se da cuando [S] = Km.',comp:'Competitiva: el inhibidor compite con el sustrato por el sitio activo. Se vence con más sustrato, así que Vmáx no cambia, pero hace falta más [S] para llegar a Vmáx/2 (Km aparente mayor).',non:'No competitiva: el inhibidor se une a otro sitio y reduce la cantidad de enzima útil. Más sustrato no lo arregla: Vmáx baja y Km no cambia.',unc:'Incompetitiva: el inhibidor solo se une al complejo enzima-sustrato. Bajan Vmáx y Km en la misma proporción y las rectas de Lineweaver-Burk quedan paralelas.'};
+function mmDraw(){
+ var V=+$('s_vm').value,K=+$('s_km').value,I=+$('s_i').value,Ki=+$('s_ki').value;
+ ['vm','km','i','ki'].forEach(function(k){$('o_'+k).textContent=fmt(+$('s_'+k).value,3)});
+ var off=mm.mode==='none';$('s_i').disabled=off;$('s_ki').disabled=off;
+ var a=off?1:1+I/Ki,Va=V,Ka=K;
+ if(mm.mode==='comp')Ka=K*a;else if(mm.mode==='non')Va=V/a;else if(mm.mode==='unc'){Va=V/a;Ka=K/a}
+ document.querySelectorAll('#itype .chip,#gtype .chip').forEach(function(b){b.setAttribute('aria-pressed',String((b.parentNode.id==='itype'?mm.mode:mm.g)===b.dataset.k))});
+ var W=560,H=300,L=58,R=16,T=14,B=44,pw=W-L-R,ph=H-T-B,x0,x1,y0,y1,g0,g1,xl,yl,lb=mm.g==='lb';
+ if(!lb){x0=0;x1=6*Math.max(K,Ka);y0=0;y1=V*1.08;g0=function(x){return V*x/(K+x)};g1=function(x){return Va*x/(Ka+x)};xl='[S] (mM)';yl='v (velocidad)'}
+ else{var km=Math.min(K,Ka);x0=-1.4/km;x1=4/km;g0=function(x){return (K*x+1)/V};g1=function(x){return (Ka*x+1)/Va};y0=Math.min(g0(x0),g1(x0));y1=Math.max(g0(x1),g1(x1));var pd=(y1-y0)*0.05;y0-=pd;y1+=pd;xl='1/[S] (mM⁻¹)';yl='1/v'}
+ function X(v){return L+(v-x0)/(x1-x0)*pw}
+ function Y(v){return T+(1-(v-y0)/(y1-y0))*ph}
+ var s='',i,t;
+ for(i=0;i<=4;i++){t=x0+(x1-x0)*i/4;s+='<text x="'+X(t)+'" y="'+(T+ph+18)+'" text-anchor="middle">'+fmt(t,2)+'</text>';t=y0+(y1-y0)*i/4;s+='<text x="'+(L-8)+'" y="'+(Y(t)+4)+'" text-anchor="end">'+fmt(t,2)+'</text>'}
+ s+='<rect class="ax" x="'+L+'" y="'+T+'" width="'+pw+'" height="'+ph+'" fill="none"/>';
+ if(x0<0&&x1>0)s+='<line class="ax" style="stroke:var(--mute)" x1="'+X(0)+'" y1="'+T+'" x2="'+X(0)+'" y2="'+(T+ph)+'"/>';
+ if(y0<0&&y1>0)s+='<line class="ax" style="stroke:var(--mute)" x1="'+L+'" y1="'+Y(0)+'" x2="'+(L+pw)+'" y2="'+Y(0)+'"/>';
+ function path(g){var d='',k,x;for(k=0;k<=100;k++){x=x0+(x1-x0)*k/100;d+=(k?'L':'M')+X(x).toFixed(1)+' '+Y(g(x)).toFixed(1)}return d}
+ s+='<path class="'+(off?'cv':'ctl')+'" d="'+path(g0)+'"/>';
+ if(!off)s+='<path class="cv" d="'+path(g1)+'"/>';
+ s+='<text x="'+(L+pw/2)+'" y="'+(H-6)+'" text-anchor="middle">'+xl+'</text><text x="14" y="'+(T+ph/2)+'" text-anchor="middle" transform="rotate(-90 14 '+(T+ph/2)+')">'+yl+'</text>';
+ $('mm').innerHTML=s;
+ $('mmout').innerHTML='<div class="big">Vmáx ap. = '+fmt(Va,4)+' · Km ap. = '+fmt(Ka,4)+' mM</div><p>En Lineweaver-Burk: corte con el eje y = 1/Vmáx = '+fmt(1/Va,4)+'; corte con el eje x = −1/Km = '+fmt(-1/Ka,4)+'; pendiente = Km/Vmáx = '+fmt(Ka/Va,4)+'.</p><p>'+notes[mm.mode]+'</p>'+(off?'':'<p class="sub">Línea discontinua: enzima sin inhibidor. Línea amarilla continua: con inhibidor.</p>');
+}
+['s_vm','s_km','s_i','s_ki'].forEach(function(id){$(id).addEventListener('input',mmDraw)});
+mmDraw();
+
+/* ---- Navegación ---- */
+var views={calculadoras:$('v-calculadoras'),enzimas:$('v-enzimas')};
+function route(){var h=location.hash.replace('#','');if(!Object.prototype.hasOwnProperty.call(views,h))h='calculadoras';Object.keys(views).forEach(function(k){views[k].hidden=k!==h});document.querySelectorAll('nav a').forEach(function(a){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+window.addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>
